@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Myopia Manager AI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f6f9;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    label, p {
+      font-size: 16px;
+    }
+    input, select {
+      margin-bottom: 10px;
+      padding: 5px;
+      width: 200px;
+    }
+    button {
+      padding: 10px 15px;
+      background: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Myopia Manager AI 👁️</h1>
+
+  <label>Age: </label><br>
+  <input type="number" id="age" placeholder="e.g. 14"><br>
+
+  <label>Daily screen time (in hours): </label><br>
+  <input type="number" id="screenTime" placeholder="e.g. 6"><br>
+
+  <label>Outdoor time per day (in hours): </label><br>
+  <input type="number" id="outdoorTime" placeholder="e.g. 1"><br>
+
+  <label>Do you wear glasses? </label><br>
+  <select id="glasses">
+    <option value="yes">Yes</option>
+    <option value="no">No</option>
+  </select><br>
+
+  <button onclick="generatePlan()">Generate Timetable</button>
+
+  <div id="output"></div>
+
+  <script>
+    function generatePlan() {
+      const age = parseInt(document.getElementById("age").value);
+      const screenTime = parseFloat(document.getElementById("screenTime").value);
+      const outdoorTime = parseFloat(document.getElementById("outdoorTime").value);
+      const wearsGlasses = document.getElementById("glasses").value;
+
+      let output = "<h2>📅 Personalized Timetable</h2>";
+
+      // General Advice
+      if (screenTime > 4) {
+        output += "<p>⚠️ Try to reduce screen time to under 4 hours if possible.</p>";
+      }
+
+      if (outdoorTime < 2) {
+        output += "<p>🌳 Increase outdoor time to at least 2 hours/day to slow myopia progression.</p>";
+      }
+
+      output += "<p>🧠 Follow the 20-20-20 Rule: Every 20 minutes, look at something 20 feet away for 20 seconds.</p>";
+
+      // Sample Timetable
+      output += "<h3>Example Daily Schedule</h3>";
+      output += "<ul>";
+
+      if (screenTime > 0) {
+        output += "<li>📱 Screen Use: Split into " + Math.ceil(screenTime) + " sessions of 30–60 minutes with breaks.</li>";
+        output += "<li>⏸️ Breaks: After each session, take a 5–10 min eye rest (no screens).</li>";
+      }
+
+      if (outdoorTime < 2) {
+        output += "<li>🚶 Add a 30-min outdoor walk in the morning and afternoon.</li>";
+      } else {
+        output += "<li>✅ Great! You're getting enough outdoor time.</li>";
+      }
+
+      if (age < 18) {
+        output += "<li>🛌 Sleep: Ensure 9+ hours of sleep per night for eye health.</li>";
+      } else {
+        output += "<li>🛌 Sleep: Aim for 7–8 hours of sleep.</li>";
+      }
+
+      if (wearsGlasses === "yes") {
+        output += "<li>👓 Use your glasses properly and get regular check-ups every 6–12 months.</li>";
+      }
+
+      output += "</ul>";
+      output += "<p>👁️ Try simple eye exercises 2–3 times/day (e.g. focus on far object, palming).</p>";
+
+      document.getElementById("output").innerHTML = output;
+    }
+  </script>
+</body>
+</html>
